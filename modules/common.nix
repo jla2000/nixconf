@@ -46,6 +46,15 @@
 
       environment.variables.EDITOR = "nvim";
 
+      # Applies to bash and fish. Overrides the NixOS mkDefault ls/ll/l aliases.
+      environment.shellAliases = {
+        ls = "eza";
+        l = "eza -la --git";
+        ll = "eza -l --git";
+        la = "eza -la";
+        lt = "eza --tree";
+      };
+
       # doc/info outputs and the NixOS manual: ~900 MiB nobody reads locally.
       documentation.doc.enable = false;
       documentation.info.enable = false;
