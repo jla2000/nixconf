@@ -54,6 +54,10 @@
         (pkgs.writeShellScriptBin "explorer.exe" ''exec /mnt/c/Windows/explorer.exe "$@"'')
         # xdg-open's WSL branch opens non-file URLs via rundll32.exe.
         (pkgs.writeShellScriptBin "rundll32.exe" ''exec /mnt/c/Windows/system32/rundll32.exe "$@"'')
+        # xdg-open's WSL branch converts file paths with wslpath. WSL provides
+        # it only as /bin/wslpath, a symlink to /init that dispatches on
+        # argv[0], and /bin is not on PATH under NixOS.
+        (pkgs.writeShellScriptBin "wslpath" ''exec /bin/wslpath "$@"'')
       ];
     };
 }
