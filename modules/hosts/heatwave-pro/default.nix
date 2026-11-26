@@ -44,6 +44,19 @@
               install -Dm755 grim $out/bin/grim
             '';
           };
+          # Statically linked Go binary, so no patchelf needed.
+          dev-ai = stdenv.mkDerivation rec {
+            pname = "dev-ai";
+            version = "0.25.2";
+            src = fetchurl {
+              url = "https://github1.vg.vector.int/vector/dev-ai-cli/releases/download/v${version}/dev-ai-linux-amd64";
+              hash = "sha256-9C/vfsU+/+lvGamlm/OsNM9l+mQNY3n21sPB0npgIiw=";
+            };
+            dontUnpack = true;
+            installPhase = ''
+              install -Dm755 $src $out/bin/dev-ai
+            '';
+          };
         in
         [
           qemu_kvm
@@ -52,6 +65,7 @@
           dnsmasq
           glab
           grimoire
+          dev-ai
           hunk
         ];
 
