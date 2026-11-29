@@ -1,10 +1,4 @@
 { self, inputs, ... }:
-let
-  nixpkgs-vector = fetchGit {
-    url = "https://github1.vg.vector.int/jlafferton/nixpkgs-vector.git";
-    rev = "a0640cb67a49705f9ddea95bd3c0a53733875b41";
-  };
-in
 {
   flake.nixosConfigurations.heatwave-pro = inputs.nixpkgs.lib.nixosSystem {
     modules = [
@@ -16,7 +10,7 @@ in
     { pkgs, ... }:
     {
       imports = [
-        "${nixpkgs-vector}/modules/vector/default.nix"
+        "${inputs.nixpkgs-vector}/modules/vector/default.nix"
         self.nixosModules.base
         self.nixosModules.ghostty
         self.nixosModules.wsl
