@@ -114,6 +114,7 @@
         eza
         htop-vim
         fzf
+        tack
         file
         killall
         ripgrep
