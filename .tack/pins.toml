@@ -47,7 +47,7 @@ url = "github:nixos/nixos-hardware"
 url = "github:nix-community/NixOS-WSL"
 
 [inputs.nixpkgs]
-url = "github:nixos/nixpkgs/nixos-unstable"
+url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
 
 [inputs.wrapper-modules]
 url = "github:BirdeeHub/nix-wrapper-modules"
