@@ -65,6 +65,14 @@
     "narHash": "sha256-ezVcMHqgm9JpcUJTp2LqhdBJ52vlvU2Xkl9SobPzJFk=",
     "lastModified": 1795761588
   },
+  "nixpkgs-vector": {
+    "type": "git",
+    "url": "https://github1.vg.vector.int/jlafferton/nixpkgs-vector.git",
+    "rev": "a0640cb67a49705f9ddea95bd3c0a53733875b41",
+    "narHash": "sha256-T2cQKEQvApYkxN7MkMmt/ZKPWZP/ooa2N+esPw443wU=",
+    "lastModified": 1774008743,
+    "revCount": 20
+  },
   "wrapper-modules": {
     "type": "github",
     "owner": "BirdeeHub",
