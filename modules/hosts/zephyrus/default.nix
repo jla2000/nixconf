@@ -22,10 +22,10 @@
         enable = true;
         theme = lib.mkForce "bgrt";
       };
+      boot.consoleLogLevel = 3;
       boot.kernelParams = [
         "quiet"
         "splash"
-        "loglevel=3"
         "rd.systemd.show_status=false"
         "rd.udev.log_level=3"
       ];
