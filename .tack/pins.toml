@@ -53,5 +53,4 @@ url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
 url = "github:BirdeeHub/nix-wrapper-modules"
 
 [inputs.nixpkgs-vector]
-url = "git+https://github1.vg.vector.int/jlafferton/nixpkgs-vector.git?rev=a0640cb67a49705f9ddea95bd3c0a53733875b41"
-type = "fetch"
+url = "git+https://github1.vg.vector.int/fbuehler/nixpkgs-vector"

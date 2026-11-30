@@ -8,7 +8,7 @@
     "nixos-hardware": "github:nixos/nixos-hardware",
     "nixos-wsl": "github:nix-community/NixOS-WSL",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz",
-    "nixpkgs-vector": "git+https://github1.vg.vector.int/jlafferton/nixpkgs-vector.git?rev=a0640cb67a49705f9ddea95bd3c0a53733875b41",
+    "nixpkgs-vector": "git+https://github1.vg.vector.int/fbuehler/nixpkgs-vector",
     "wrapper-modules": "github:BirdeeHub/nix-wrapper-modules"
   },
   "flake-parts": {
@@ -79,11 +79,11 @@
   },
   "nixpkgs-vector": {
     "type": "git",
-    "url": "https://github1.vg.vector.int/jlafferton/nixpkgs-vector.git",
-    "rev": "a0640cb67a49705f9ddea95bd3c0a53733875b41",
-    "narHash": "sha256-T2cQKEQvApYkxN7MkMmt/ZKPWZP/ooa2N+esPw443wU=",
-    "lastModified": 1774008743,
-    "revCount": 20
+    "url": "https://github1.vg.vector.int/fbuehler/nixpkgs-vector",
+    "ref": "HEAD",
+    "rev": "a52ddeff9c37b2dd6aa64e2158439a513bcc7d86",
+    "narHash": "sha256-xEv5lX76+pLXGnu0HH2PNSxNu9Rhak4wOLs5qxzo5XQ=",
+    "lastModified": 1790930143
   },
   "wrapper-modules": {
     "type": "github",
