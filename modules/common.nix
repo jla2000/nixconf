@@ -1,4 +1,4 @@
-{ self, inputs, ... }:
+{ inputs, ... }:
 {
   # flake-parts perSystem provides its own pkgs (bare legacyPackages) which
   # does not inherit the NixOS nixpkgs.config.allowUnfree setting. Without

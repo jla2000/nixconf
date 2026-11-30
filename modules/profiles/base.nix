@@ -1,7 +1,7 @@
 { self, ... }:
 {
   flake.nixosModules.base =
-    { lib, pkgs, ... }:
+    { lib, ... }:
     {
       imports = [
         self.nixosModules.common

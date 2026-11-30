@@ -2,7 +2,6 @@
 {
   flake.nixosModules.wsl =
     {
-      config,
       lib,
       pkgs,
       ...

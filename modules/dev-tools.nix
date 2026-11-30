@@ -1,7 +1,7 @@
-{ inputs, ... }:
+{ ... }:
 {
   flake.nixosModules.dev-tools =
-    { pkgs, lib, ... }:
+    { pkgs, ... }:
     let
       how = pkgs.writeShellApplication {
         name = "how";
