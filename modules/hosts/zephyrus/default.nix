@@ -16,7 +16,6 @@
         inputs.nixos-hardware.nixosModules.asus-zephyrus-ga402
       ];
 
-
       profile.neovim.configDirectory = "/home/jan/.config/nvim";
 
       boot.plymouth = {
