@@ -45,6 +45,7 @@
         herdr-desktop
         pi-coding-agent
         claude-code
+        codex
       ];
 
       system.stateVersion = "26.05";
