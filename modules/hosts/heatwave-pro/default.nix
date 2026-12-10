@@ -90,6 +90,8 @@
         MESA_D3D12_DEFAULT_ADAPTER_NAME = "Nvidia";
       };
 
+      programs.nh.flake = "/home/jan/dev/dotfiles";
+
       boot.tmp.cleanOnBoot = true;
 
       # podman leaks multi-GB scratch files here on interrupted pulls, and the
