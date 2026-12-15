@@ -7,7 +7,7 @@ My NixOS flake for two machines.
 | `zephyrus`     | ASUS G14 laptop, GNOME      |
 | `heatwave-pro` | Work box, NixOS inside WSL2 |
 
-- Every `.nix` file under `modules/` is loaded automatically by [import-tree].
+- Every `.nix` file under `modules/` is loaded automatically.
 - Inputs are pinned in `.tack/` instead of `flake.lock`.
 - Programs are configured with [wrapper-modules] instead of home-manager.
 
@@ -26,5 +26,4 @@ nix run github:jla2000/nixconf#helix
 nix run github:jla2000/nixconf#neovim
 ```
 
-[import-tree]: https://github.com/vic/import-tree
 [wrapper-modules]: https://github.com/BirdeeHub/nix-wrapper-modules

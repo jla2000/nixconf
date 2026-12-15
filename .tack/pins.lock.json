@@ -2,7 +2,6 @@
   "$declared": {
     "flake-parts": "github:hercules-ci/flake-parts",
     "git-hooks": "github:cachix/git-hooks.nix",
-    "import-tree": "github:vic/import-tree",
     "neovim-nightly-overlay": "github:nix-community/neovim-nightly-overlay",
     "nix-index-database": "github:nix-community/nix-index-database",
     "nixos-hardware": "github:nixos/nixos-hardware",
@@ -28,14 +27,6 @@
     "narHash": "sha256-qcyNjaO/v0malsq7dh6Q8xyRVg1Q5GuRKPokD8iQVCM=",
     "lastModified": 1796777749,
     "public": true
-  },
-  "import-tree": {
-    "type": "github",
-    "owner": "vic",
-    "repo": "import-tree",
-    "rev": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
-    "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
-    "lastModified": 1788467110
   },
   "neovim-nightly-overlay": {
     "type": "github",

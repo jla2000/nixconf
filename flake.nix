@@ -5,9 +5,10 @@
       inputs = (import ./.tack) { overrides = args.tackOverrides or { }; } // {
         inherit self;
       };
+      inherit (inputs.nixpkgs) lib;
     in
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
-      imports = [ (inputs.import-tree ./modules) ];
+      imports = lib.filter (lib.hasSuffix ".nix") (lib.filesystem.listFilesRecursive ./modules);
       systems = [ "x86_64-linux" ];
     };
 

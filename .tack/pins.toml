@@ -31,9 +31,6 @@ url = "github:hercules-ci/flake-parts"
 [inputs.git-hooks]
 url = "github:cachix/git-hooks.nix"
 
-[inputs.import-tree]
-url = "github:vic/import-tree"
-
 [inputs.neovim-nightly-overlay]
 url = "github:nix-community/neovim-nightly-overlay"
 
