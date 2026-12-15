@@ -126,6 +126,7 @@ modules/
 ├── ghostty.nix        wrapped
 ├── git-hooks.nix      pre-commit checks
 ├── wsl.nix            see scar tissue
+├── packages/          grimoire, dev-ai
 ├── profiles/          base, desktop
 └── hosts/             zephyrus, heatwave-pro
 ```
