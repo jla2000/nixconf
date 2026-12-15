@@ -20,7 +20,7 @@ vim.o.exrc = true
 
 vim.pack.add({
   "https://github.com/catppuccin/nvim",
-  { src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
+  { src = "https://github.com/rose-pine/neovim",                            name = "rose-pine" },
   "https://github.com/folke/tokyonight.nvim",
   "https://github.com/saecki/live-rename.nvim",
   "https://github.com/neovim/nvim-lspconfig",
@@ -38,10 +38,10 @@ vim.pack.add({
   "https://github.com/saghen/blink.indent",
   "https://github.com/saghen/blink.lib",
   "https://github.com/meanderingprogrammer/render-markdown.nvim",
-  { src = "https://github.com/saghen/blink.pairs", version = "v0.6.0" },
-  { src = "https://github.com/saghen/blink.cmp", version = "v1.10.2" },
-  { src = "https://github.com/saecki/crates.nvim", version = "stable" },
-  { src = "https://github.com/rmarganti/sidekick.nvim", version = "herdr" },
+  { src = "https://github.com/saghen/blink.pairs",    version = "v0.6.0" },
+  { src = "https://github.com/saghen/blink.cmp",      version = "v1.10.2" },
+  { src = "https://github.com/saecki/crates.nvim",    version = "stable" },
+  { src = "https://github.com/jla2000/sidekick.nvim", version = "feat/rex" },
 })
 
 require("rose-pine").setup({ styles = { transparency = true } })
@@ -91,7 +91,7 @@ require("fzf-lua").register_ui_select()
 require("live-rename").setup()
 require("persistence").setup()
 require("nvim-surround").setup()
-require("sidekick").setup({ opts = { cli = { mux = { backend = "herdr", enabled = true } } } })
+require("sidekick").setup({ cli = { mux = { backend = "rex", enabled = true, create = "split" } } })
 require("treesitter-context").setup({ enable = true, max_lines = 3 })
 require("nvim-treesitter-textobjects").setup({ enable = true, max_lines = 3 })
 
@@ -132,7 +132,6 @@ vim.keymap.set("n", "grn", require("live-rename").rename)
 vim.keymap.set("n", "<leader>ql", function()
   require("persistence").load({ last = true })
 end)
-vim.keymap.set("n", "<leader>aa", require("sidekick.cli").toggle)
 vim.keymap.set({ "n", "x" }, "<leader>at", function()
   require("sidekick.cli").send({ msg = "{this}" })
 end)

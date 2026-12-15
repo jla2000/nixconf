@@ -93,9 +93,9 @@
       "src": "https://github.com/rose-pine/neovim"
     },
     "sidekick.nvim": {
-      "rev": "208e1c5b8170c01fd1d07df0139322a76479b235",
-      "src": "https://github.com/rmarganti/sidekick.nvim",
-      "version": "'herdr'"
+      "rev": "b6a0a3320e51f5ceddb21891a75004b216ac960d",
+      "src": "https://github.com/jla2000/sidekick.nvim",
+      "version": "'feat/rex'"
     },
     "tokyonight.nvim": {
       "rev": "cdc07ac78467a233fd62c493de29a17e0cf2b2b6",
