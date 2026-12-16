@@ -2,7 +2,6 @@
   "$declared": {
     "flake-parts": "github:hercules-ci/flake-parts",
     "git-hooks": "github:cachix/git-hooks.nix",
-    "neovim-nightly-overlay": "github:nix-community/neovim-nightly-overlay",
     "nix-index-database": "github:nix-community/nix-index-database",
     "nixos-hardware": "github:nixos/nixos-hardware",
     "nixos-wsl": "github:nix-community/NixOS-WSL",
@@ -26,15 +25,6 @@
     "rev": "98ad280009bf252197b1ea9f47830b1792c48659",
     "narHash": "sha256-qcyNjaO/v0malsq7dh6Q8xyRVg1Q5GuRKPokD8iQVCM=",
     "lastModified": 1796777749,
-    "public": true
-  },
-  "neovim-nightly-overlay": {
-    "type": "github",
-    "owner": "nix-community",
-    "repo": "neovim-nightly-overlay",
-    "rev": "5d889dc832c72a3223e298931a2787edfc58d6b7",
-    "narHash": "sha256-VZgGMe8bkW3JdymVLNgof4rx+49QVEEuOel2+kxzZo4=",
-    "lastModified": 1797326169,
     "public": true
   },
   "nix-index-database": {
