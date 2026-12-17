@@ -38,6 +38,7 @@ vim.pack.add({
   "https://github.com/saghen/blink.indent",
   "https://github.com/saghen/blink.lib",
   "https://github.com/meanderingprogrammer/render-markdown.nvim",
+  "https://github.com/CoreyKaylor/diffbandit.nvim",
   { src = "https://github.com/saghen/blink.pairs",    version = vim.version.range("*") },
   { src = "https://github.com/saghen/blink.cmp",      version = "v1.10.2" },
   { src = "https://github.com/saecki/crates.nvim",    version = "stable" },
