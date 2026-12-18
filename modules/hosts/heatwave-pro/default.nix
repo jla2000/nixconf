@@ -37,7 +37,6 @@
       environment.systemPackages =
         (with pkgs; [
           qemu_kvm
-          bridge-utils
           unixtools.ifconfig
           dnsmasq
           glab
