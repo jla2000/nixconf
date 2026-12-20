@@ -1,11 +1,12 @@
 # nixconf
 
-My NixOS flake for two machines.
+My NixOS flake for three hosts.
 
-| Host           | What it is                  |
-| -------------- | --------------------------- |
-| `zephyrus`     | ASUS G14 laptop, GNOME      |
-| `heatwave-pro` | Work box, NixOS inside WSL2 |
+| Host           | What it is                          |
+| -------------- | ----------------------------------- |
+| `zephyrus`     | ASUS G14 laptop, GNOME              |
+| `zephyrus-wsl` | Personal WSL2 host on the G14       |
+| `heatwave-pro` | Work box, NixOS inside WSL2         |
 
 - Every `.nix` file under `modules/` is loaded automatically.
 - Inputs are pinned in `.tack/` instead of `flake.lock`.
