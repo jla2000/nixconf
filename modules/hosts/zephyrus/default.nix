@@ -18,6 +18,8 @@
 
       profile.neovim.configDirectory = "/home/jan/.config/nvim";
 
+      # Use latest kernel.
+      boot.kernelPackages = pkgs.linuxPackages_latest;
       boot.plymouth = {
         enable = true;
         theme = lib.mkForce "bgrt";

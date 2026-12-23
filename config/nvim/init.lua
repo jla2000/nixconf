@@ -94,7 +94,6 @@ require("persistence").setup()
 require("nvim-surround").setup()
 require("sidekick").setup({ cli = { mux = { backend = "rex", enabled = true, create = "split" } } })
 require("treesitter-context").setup({ enable = true, max_lines = 3 })
-require("nvim-treesitter-textobjects").setup({ enable = true, max_lines = 3 })
 
 vim.lsp.enable("rust_analyzer")
 vim.lsp.enable("lua_ls")
