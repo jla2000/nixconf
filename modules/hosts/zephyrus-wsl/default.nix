@@ -25,10 +25,6 @@
 
       networking.hostName = "zephyrus-wsl";
 
-      environment.systemPackages = [
-        pkgs.claude-code
-      ];
-
       programs.nh.flake = "/home/jan/nixconf/";
       boot.tmp.cleanOnBoot = true;
 
