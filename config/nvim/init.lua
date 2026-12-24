@@ -93,7 +93,7 @@ require("blink.indent").setup({ scope = { char = "│" }, static = { char = "│
 
 require("fidget").setup({})
 require("oil").setup({ default_file_explorer = true })
-require("crates").setup()
+require("crates").setup({})
 require("lazydev").setup()
 require("fzf-lua").setup({
   keymap = { fzf = { ["ctrl-q"] = "select-all+accept" } },
@@ -110,12 +110,7 @@ require("nvim-surround").setup()
 require("sidekick").setup({ cli = { mux = { backend = "rex", enabled = true, create = "split" } } })
 require("treesitter-context").setup({ enable = true, max_lines = 3 })
 
-vim.lsp.enable("rust_analyzer")
-vim.lsp.enable("lua_ls")
-vim.lsp.enable("nixd")
-vim.lsp.enable("clangd")
-vim.lsp.enable("marksman")
-vim.lsp.enable("taplo")
+vim.lsp.enable({ "rust_analyzer", "lua_ls", "nixd", "clangd", "marksman", "taplo" })
 
 vim.keymap.set("n", "<esc>", "<cmd>nohl<cr><esc>")
 vim.keymap.set("n", "<tab>", "<cmd>bn<cr>")
@@ -143,33 +138,28 @@ vim.keymap.set("n", "grn", require("live-rename").rename)
 vim.keymap.set("n", "<leader>ql", function()
   require("persistence").load({ last = true })
 end)
-vim.keymap.set({ "n", "x" }, "<leader>at", function()
-  require("sidekick.cli").send({ msg = "{this}" })
-end)
-vim.keymap.set("x", "<leader>av", function()
-  require("sidekick.cli").send({ msg = "{selection}" })
-end)
-vim.keymap.set("n", "<leader>af", function()
-  require("sidekick.cli").send({ msg = "{file}" })
-end)
-vim.keymap.set({ "x", "o" }, "af", function()
-  require("nvim-treesitter-textobjects.select").select_textobject("@function.outer", "textobjects")
-end)
-vim.keymap.set({ "x", "o" }, "if", function()
-  require("nvim-treesitter-textobjects.select").select_textobject("@function.inner", "textobjects")
-end)
-vim.keymap.set({ "x", "o" }, "ac", function()
-  require("nvim-treesitter-textobjects.select").select_textobject("@class.outer", "textobjects")
-end)
-vim.keymap.set({ "x", "o" }, "ic", function()
-  require("nvim-treesitter-textobjects.select").select_textobject("@class.inner", "textobjects")
-end)
-vim.keymap.set({ "x", "o" }, "aa", function()
-  require("nvim-treesitter-textobjects.select").select_textobject("@parameter.outer", "textobjects")
-end)
-vim.keymap.set({ "x", "o" }, "ia", function()
-  require("nvim-treesitter-textobjects.select").select_textobject("@parameter.inner", "textobjects")
-end)
+local function send(msg)
+  return function()
+    require("sidekick.cli").send({ msg = msg })
+  end
+end
+
+vim.keymap.set({ "n", "x" }, "<leader>at", send("{this}"))
+vim.keymap.set("x", "<leader>av", send("{selection}"))
+vim.keymap.set("n", "<leader>af", send("{file}"))
+
+local function textobject(lhs, capture)
+  vim.keymap.set({ "x", "o" }, lhs, function()
+    require("nvim-treesitter-textobjects.select").select_textobject(capture, "textobjects")
+  end)
+end
+
+textobject("af", "@function.outer")
+textobject("if", "@function.inner")
+textobject("ac", "@class.outer")
+textobject("ic", "@class.inner")
+textobject("aa", "@parameter.outer")
+textobject("ia", "@parameter.inner")
 
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("treesitter_start", { clear = true }),
