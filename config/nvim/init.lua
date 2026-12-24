@@ -18,6 +18,22 @@ vim.o.jumpoptions = "stack"
 vim.o.termguicolors = true
 vim.o.exrc = true
 
+vim.api.nvim_create_autocmd("PackChanged", {
+  callback = function(ev)
+    local name, kind = ev.data.spec.name, ev.data.kind
+    if name == "nvim-treesitter" and kind == "update" then
+      if not ev.data.active then
+        vim.cmd.packadd("nvim-treesitter")
+      end
+      require("nvim-treesitter").update()
+    elseif name == "blink.pairs" and (kind == "install" or kind == "update") then
+      vim.cmd.packadd("blink.lib")
+      vim.cmd.packadd("blink.pairs")
+      require("blink.pairs").download():pwait(60000)
+    end
+  end,
+})
+
 vim.pack.add({
   "https://github.com/catppuccin/nvim",
   { src = "https://github.com/rose-pine/neovim",                            name = "rose-pine" },
@@ -71,7 +87,6 @@ require("nvim-treesitter").install({
   "nix",
 })
 
-require("blink.pairs").build()
 require("blink.cmp").setup({ keymap = { preset = "default" } })
 require("blink.pairs").setup({ highlights = { enabled = false } })
 require("blink.indent").setup({ scope = { char = "│" }, static = { char = "│" } })
@@ -108,10 +123,6 @@ vim.keymap.set("n", "<s-tab>", "<cmd>bp<cr>")
 vim.keymap.set("n", "<leader>bn", "<cmd>bn<cr>")
 vim.keymap.set("n", "<leader>bp", "<cmd>bp<cr>")
 vim.keymap.set("n", "<leader>bd", "<cmd>bd<cr>")
-vim.keymap.set("n", "<C-h>", "<C-w>h")
-vim.keymap.set("n", "<C-j>", "<C-w>j")
-vim.keymap.set("n", "<C-k>", "<C-w>k")
-vim.keymap.set("n", "<C-l>", "<C-w>l")
 vim.keymap.set("n", "s", require("flash").jump)
 vim.keymap.set("n", "-", require("oil").open)
 vim.keymap.set("n", "<leader><leader>", FzfLua.global)
@@ -160,15 +171,6 @@ vim.keymap.set({ "x", "o" }, "ia", function()
   require("nvim-treesitter-textobjects.select").select_textobject("@parameter.inner", "textobjects")
 end)
 
-vim.api.nvim_create_autocmd("PackChanged", {
-  group = vim.api.nvim_create_augroup("treesitter_update", { clear = true }),
-  callback = function(ev)
-    if ev.data.kind == "update" and ev.data.spec.name == "nvim-treesitter" then
-      require("nvim-treesitter").update()
-    end
-  end,
-})
-
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("treesitter_start", { clear = true }),
   callback = function()
@@ -178,10 +180,10 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
-vim.api.nvim_create_autocmd("TextYankPost", {
-  group = vim.api.nvim_create_augroup("yank_highlight", { clear = true }),
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+  group = vim.api.nvim_create_augroup("op_highlight", { clear = true }),
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
 })
 
@@ -195,9 +197,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     if client:supports_method("textDocument/inlayHint") then
       vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
-    end
-    if client:supports_method("textDocument/inlineCompletion") then
-      vim.lsp.inline_completion.enable(true, { bufnr = args.buf })
     end
     if client:supports_method("textDocument/formatting") then
       vim.api.nvim_create_autocmd("BufWritePre", {
