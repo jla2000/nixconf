@@ -1,4 +1,4 @@
-{ ... }:
+{ self, ... }:
 {
   flake.nixosModules.dev-tools =
     { pkgs, ... }:
@@ -61,6 +61,7 @@
         jjui
         attic-client
         jq
+        self.packages.${pkgs.stdenv.hostPlatform.system}.blood
 
         # LSP's
         zuban
