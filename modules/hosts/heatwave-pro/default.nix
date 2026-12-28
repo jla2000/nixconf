@@ -12,7 +12,6 @@
       imports = [
         "${inputs.nixpkgs-vector}/modules/vector/default.nix"
         self.nixosModules.base
-        self.nixosModules.ghostty
         self.nixosModules.wsl
       ];
 

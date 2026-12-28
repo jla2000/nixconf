@@ -11,7 +11,6 @@
     {
       imports = [
         self.nixosModules.desktop
-        self.nixosModules.ghostty
         self.nixosModules.zephyrus-hardware
         inputs.nixos-hardware.nixosModules.asus-zephyrus-ga402
       ];
