@@ -20,10 +20,9 @@ tack update        # bump the pins
 nix flake check    # formatting and lint checks
 ```
 
-The wrapped editors run without cloning:
+The wrapped Neovim runs without cloning:
 
 ```sh
-nix run github:jla2000/nixconf#helix
 nix run github:jla2000/nixconf#neovim
 ```
 
