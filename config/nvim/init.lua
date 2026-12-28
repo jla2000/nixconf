@@ -1,3 +1,5 @@
+vim.loader.enable()
+
 vim.g.mapleader = " "
 
 vim.o.number = true
@@ -93,7 +95,6 @@ require("blink.indent").setup({ scope = { char = "│" }, static = { char = "│
 
 require("fidget").setup({})
 require("oil").setup({ default_file_explorer = true })
-require("crates").setup({})
 require("lazydev").setup()
 require("fzf-lua").setup({
   keymap = { fzf = { ["ctrl-q"] = "select-all+accept" } },
@@ -109,6 +110,14 @@ require("persistence").setup()
 require("nvim-surround").setup()
 require("sidekick").setup({ cli = { mux = { backend = "rex", enabled = true, create = "split" } } })
 require("treesitter-context").setup({ enable = true, max_lines = 3 })
+
+vim.api.nvim_create_autocmd("BufReadPre", {
+  pattern = "Cargo.toml",
+  once = true,
+  callback = function()
+    require("crates").setup({})
+  end,
+})
 
 vim.lsp.enable({ "rust_analyzer", "lua_ls", "nixd", "clangd", "marksman", "taplo" })
 
