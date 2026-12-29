@@ -1,29 +1,18 @@
 # nixconf
 
-My NixOS flake for three hosts.
+My personal NixOS flake, used to configure my private and work machines.
 
-| Host           | What it is                          |
-| -------------- | ----------------------------------- |
-| `zephyrus`     | ASUS G14 laptop, GNOME              |
-| `zephyrus-wsl` | Personal WSL2 host on the G14       |
-| `heatwave-pro` | Work box, NixOS inside WSL2         |
+## Hosts
 
-- Every `.nix` file under `modules/` is loaded automatically.
-- Inputs are pinned in `.tack/` instead of `flake.lock`.
-- Programs are configured with [wrapper-modules] instead of home-manager.
+| Host           | Machine                       |
+| -------------- | ----------------------------- |
+| `zephyrus`     | ASUS G14 laptop with GNOME    |
+| `zephyrus-wsl` | Personal WSL2 setup on the G14 |
+| `heatwave-pro` | Work machine, NixOS in WSL2   |
 
-## Usage
+## Contents
 
-```sh
-nh os switch .     # rebuild the current host
-tack update        # bump the pins
-nix flake check    # formatting and lint checks
-```
-
-The wrapped Neovim runs without cloning:
-
-```sh
-nix run github:jla2000/nixconf#neovim
-```
-
-[wrapper-modules]: https://github.com/BirdeeHub/nix-wrapper-modules
+- Shell environment: fish, bash, starship and common CLI tools
+- Development tools: language servers, formatters, compilers and podman
+- Configured programs: Neovim, git and jujutsu
+- Custom packages: `blood`, `grimoire` and `dev-ai`
